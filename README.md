@@ -106,6 +106,11 @@ for deployment platforms. Development deliberately stays on
 `127.0.0.1`, even if `HOST` is set, so the local server is not exposed to the
 network by accident.
 
+The included [`render.yaml`](render.yaml) defines a no-database Render web
+service on the free instance type. It uses the same clean-install,
+production-build, and start commands shown above, checks `/` for service
+health, and keeps automatic redeploys off for the submission freeze.
+
 ### Test and evaluate
 
 ```bash
