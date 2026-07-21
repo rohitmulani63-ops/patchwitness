@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+docs/qa/*.png
+/docs/screenshots/*.svg
+/DEMO_SCRIPT.md
+/DESIGN_SPEC.md
+/SUBMISSION_DRAFT.md
+/submission-video/
+/submission-package/
