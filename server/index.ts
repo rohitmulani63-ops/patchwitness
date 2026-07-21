@@ -163,25 +163,26 @@ const liveAnalysisCoordinator = new LiveAnalysisCoordinator<AnalysisResult>(
   MAX_CONCURRENT_LIVE_ANALYSES,
 );
 
+export function buildContentSecurityPolicy(production: boolean): string {
+  return [
+    "default-src 'self'",
+    "base-uri 'none'",
+    `connect-src 'self'${production ? '' : ' ws: wss:'}`,
+    "font-src 'self'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+    "img-src 'self' data:",
+    "object-src 'none'",
+    `script-src 'self'${production ? '' : " 'unsafe-inline'"}`,
+    `style-src 'self'${production ? '' : " 'unsafe-inline'"}`,
+  ].join('; ');
+}
+
 function setCommonHeaders(response: ServerResponse, production: boolean): void {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
   response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-  response.setHeader(
-    'Content-Security-Policy',
-    [
-      "default-src 'self'",
-      "base-uri 'none'",
-      `connect-src 'self'${production ? '' : ' ws: wss:'}`,
-      "font-src 'self'",
-      "form-action 'none'",
-      "frame-ancestors 'none'",
-      "img-src 'self' data:",
-      "object-src 'none'",
-      "script-src 'self'",
-      `style-src 'self'${production ? '' : " 'unsafe-inline'"}`,
-    ].join('; '),
-  );
+  response.setHeader('Content-Security-Policy', buildContentSecurityPolicy(production));
 }
 
 function sendJson(response: ServerResponse, status: number, value: unknown): void {

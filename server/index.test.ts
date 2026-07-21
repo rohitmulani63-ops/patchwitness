@@ -6,6 +6,7 @@ import { analyzeIssueToPr } from '../src/lib/analyzer';
 import { parseGitHubIssuePullPair } from '../src/lib/github-url';
 import {
   buildAnalysisInput,
+  buildContentSecurityPolicy,
   extractCriteria,
   LiveAnalysisCoordinator,
   normalizeCheckConclusion,
@@ -18,6 +19,19 @@ describe('server runtime configuration', () => {
     expect(resolveListenHost(false, '192.0.2.10')).toBe('127.0.0.1');
     expect(resolveListenHost(true, undefined)).toBe('0.0.0.0');
     expect(resolveListenHost(true, ' 192.0.2.10 ')).toBe('192.0.2.10');
+  });
+
+  it('keeps production scripts strict while allowing the Vite refresh bootstrap in development', () => {
+    const productionPolicy = buildContentSecurityPolicy(true);
+    const developmentPolicy = buildContentSecurityPolicy(false);
+
+    expect(productionPolicy).toContain("script-src 'self'");
+    expect(productionPolicy).not.toContain("script-src 'self' 'unsafe-inline'");
+    expect(productionPolicy).not.toContain(' ws: wss:');
+
+    expect(developmentPolicy).toContain("script-src 'self' 'unsafe-inline'");
+    expect(developmentPolicy).toContain("style-src 'self' 'unsafe-inline'");
+    expect(developmentPolicy).toContain("connect-src 'self' ws: wss:");
   });
 });
 
