@@ -8,7 +8,7 @@ This is one OpenAI Build Week entry in the **Developer Tools** track.
 
 ![PatchWitness evidence map with a contradicted regression-test criterion selected](docs/screenshots/patchwitness-evidence-map.png)
 
-The screenshot above comes from the final local release candidate and uses the
+The screenshot above comes from the final release build and uses the
 fully synthetic bundled sample. It shows every evidence state with the
 failing-test criterion selected; opening the sample reveals the cited artifact,
 context labels, and neutral maintainer-review guidance. An early visual concept
@@ -70,8 +70,8 @@ keyword overlap.
 
 ## Judge path
 
-The public deployment is being verified for the final submission. Its exact URL
-will be recorded in **Submission links** after the logged-out Chrome check.
+The public deployment is available at **https://patchwitness.onrender.com** and
+was verified in a separate logged-out browser session before submission.
 
 1. Open the verified live app from **Submission links** in current desktop Google Chrome. The bundled sample result should open immediately.
 2. Inspect all four status types in the evidence matrix.
@@ -209,9 +209,9 @@ at action time before the deadline.
 
 ## Submission links
 
-- Live app: **deployment verification in progress**
+- Live app: **https://patchwitness.onrender.com**
 - Public repository: **https://github.com/rohitmulani63-ops/patchwitness**
-- YouTube demo, with voiceover and under three minutes: **upload verification in progress**
+- YouTube demo, with voiceover and under three minutes: **https://youtu.be/Xg2jzhT47q4**
 - Primary Codex `/feedback` session ID: **019f48e3-4c6b-7e42-844c-c33939f06817**
 
 ## License

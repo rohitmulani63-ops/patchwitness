@@ -172,9 +172,9 @@ The release candidate passes only if:
 Final evidence:
 
 - `npm run check` output: **https://github.com/rohitmulani63-ops/patchwitness/actions/workflows/verify.yml**
-- Tested deployment: **verification in progress before submission**
+- Tested deployment: **https://patchwitness.onrender.com**
 - Final submitted release: **https://github.com/rohitmulani63-ops/patchwitness/tree/submission-final**
-- Human verifier and time: **Rohit Mulani, July 22, 2026 at 02:39 GST; final deployed-path verification follows before submission.**
+- Human verifier and time: **Rohit Mulani approved the release at 02:39 GST; Jarvis verified the deployed public path on July 22, 2026 at 03:09 GST.**
 
 ## Known evaluation limits
 

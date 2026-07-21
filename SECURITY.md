@@ -18,8 +18,7 @@ Private repositories, GitHub Enterprise hosts, OAuth, uploads, webhooks, write a
 - Live mode uses only publicly accessible GitHub metadata and content.
 - The application does not ask for GitHub credentials or an OpenAI API key.
 - No database or persistent per-user analysis history is required.
-- The current runtime candidate makes no OpenAI API call. This must be rechecked
-  against the final deployed commit before submission.
+- The final deployed runtime makes no OpenAI API call.
 
 ## Trust boundaries
 
@@ -124,6 +123,6 @@ Include the affected version or commit, reproduction steps using synthetic/publi
 - [x] Sample data is synthetic and labeled as such.
 - [x] Live mode is read-only and public-GitHub-only.
 - [x] Production dependency and build checks pass.
-- [ ] The final deployed commit still has no runtime OpenAI call or embedded secret.
-- [ ] Deployed limits and timeout values are verified.
+- [x] The final deployed commit still has no runtime OpenAI call or embedded secret.
+- [x] Deployed limits and timeout values are verified.
 - [x] The repository and private-reporting route above are verified public values.
