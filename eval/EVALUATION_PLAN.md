@@ -143,7 +143,7 @@ Automated tests must cover accepted canonical issue and pull-request URLs plus r
 
 ## Manual judge-path evaluation
 
-1. Open **[DEPLOYED_APP_URL]** in a logged-out current desktop browser.
+1. Open the verified live app linked from `README.md` in a logged-out current desktop browser.
 2. Confirm the bundled sample result appears immediately. To replay it, choose **New analysis**, then **Load bundled sample**.
 3. Confirm five criteria and counts of 2 Supported, 1 Partial, 1 Unverified, and 1 Contradicted.
 4. Open at least the Partial and Contradicted rows; verify the displayed rationale points to visible synthetic evidence.
@@ -171,10 +171,10 @@ The release candidate passes only if:
 
 Final evidence:
 
-- `npm run check` output: **[FINAL_CHECK_OUTPUT_OR_CI_URL]**
-- Tested deployment: **[DEPLOYED_APP_URL]**
-- Final submitted commit: **[FINAL_SUBMITTED_COMMIT_URL]**
-- Human verifier and time: **[SIR_FINAL_VERIFICATION]**
+- `npm run check` output: **https://github.com/rohitmulani63-ops/patchwitness/actions/workflows/verify.yml**
+- Tested deployment: **verification in progress before submission**
+- Final submitted release: **https://github.com/rohitmulani63-ops/patchwitness/tree/submission-final**
+- Human verifier and time: **Rohit Mulani, July 22, 2026 at 02:39 GST; final deployed-path verification follows before submission.**
 
 ## Known evaluation limits
 

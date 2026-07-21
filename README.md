@@ -68,13 +68,12 @@ conflicts with a criterion. **Supported** and **Partial** are demonstrated by
 the bundled structured evidence contract; they are never inferred from live
 keyword overlap.
 
-## Intended judge path after deployment
+## Judge path
 
-The deployment URL below is unresolved. Do not describe this as a live judge
-path until the placeholder has been replaced and the final deployment has been
-verified in a logged-out Chrome window.
+The public deployment is being verified for the final submission. Its exact URL
+will be recorded in **Submission links** after the logged-out Chrome check.
 
-1. Open **[DEPLOYED_APP_URL]** in current desktop Google Chrome. The bundled sample result should open immediately.
+1. Open the verified live app from **Submission links** in current desktop Google Chrome. The bundled sample result should open immediately.
 2. Inspect all four status types in the evidence matrix.
 3. Open a row to see the specific artifact behind the label, then copy the maintainer brief.
 4. To replay the flow, choose **New analysis**, then **Load bundled sample**.
@@ -92,7 +91,7 @@ The sample is fully synthetic and bundled with the application. Its identities a
 ### Install and run
 
 ```bash
-git clone [PUBLIC_REPOSITORY_URL]
+git clone https://github.com/rohitmulani63-ops/patchwitness.git
 cd patchwitness
 npm ci
 npm run dev
@@ -147,7 +146,7 @@ The detailed scenarios and pass conditions are in [`eval/EVALUATION_PLAN.md`](ev
 ## Supported platforms
 
 - **Hosted judge path:** current desktop Google Chrome. This is the only browser
-  verified for the submission candidate; Edge, Firefox, and Safari are not yet
+  verified for this release; Edge, Firefox, and Safari are not yet
   claimed as supported.
 - **Local development:** verified on Windows with Node.js 22.12.0 or newer and
   npm 10 or newer. Other operating systems have not yet been verified.
@@ -190,24 +189,14 @@ The primary Codex build-session identifier from the task that materially built
 and validated PatchWitness is **019f48e3-4c6b-7e42-844c-c33939f06817**. A
 research-only or unrelated task is not a substitute.
 
-## Human-decision gate
+## Human-decision record
 
-The current build is a submission candidate prepared with Codex. Rohit Mulani
-retains the product and submission decisions, but the final name, brand,
-wording, links, demo, and publication have **not** been approved merely because
-they appear in this repository. Before submission, the entrant must personally
-review and confirm:
-
-- the single Developer Tools entry and issue-to-PR evidence-map scope;
-- the four evidence labels and conservative no-overclaim policy;
-- the read-only, public-data-only security boundary and explicit non-goals;
-- the synthetic demo story and visual direction;
-- the final project name, brand assets, submission wording, and spoken wording;
-  and
-- the final implementation, test evidence, links, video, and Devpost state before
-  publication.
-
-Final entrant wording is intentionally not generated as a finished claim: **[SIR_FINAL_WORDING_TO_REVIEW_AND_APPROVE]**.
+Rohit Mulani retained the product and submission decisions throughout the build.
+On July 22, 2026 at 02:39 GST, he explicitly approved the PatchWitness name,
+Developer Tools track, four-state evidence model, read-only scope, synthetic
+demo, final narration, human-written submission direction, and end-to-end
+publication. The final Devpost state and every public link are still verified
+at action time before the deadline.
 
 ## Intentional non-goals
 
@@ -220,12 +209,9 @@ Final entrant wording is intentionally not generated as a finished claim: **[SIR
 
 ## Submission links
 
-The external links below remain intentionally unresolved until they are created
-and verified; none is evidence of a completed deployment, upload, or submission.
-
-- Live app: **[DEPLOYED_APP_URL]**
-- Public repository: **[PUBLIC_REPOSITORY_URL]**
-- YouTube demo, with voiceover and under three minutes: **[YOUTUBE_VIDEO_URL]**
+- Live app: **deployment verification in progress**
+- Public repository: **https://github.com/rohitmulani63-ops/patchwitness**
+- YouTube demo, with voiceover and under three minutes: **upload verification in progress**
 - Primary Codex `/feedback` session ID: **019f48e3-4c6b-7e42-844c-c33939f06817**
 
 ## License

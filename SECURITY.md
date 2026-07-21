@@ -107,24 +107,23 @@ For these reasons, PatchWitness preserves evidence references and uncertainty an
 ## Reporting a vulnerability
 
 Do not include credentials, private repository content, or exploit data in a
-public issue. **[SECURITY_CONTACT_METHOD]** is intentionally unresolved and must
-be replaced with a monitored contact before this repository is published. After
-publication, use **[PUBLIC_REPOSITORY_URL]/security/advisories/new** only if the
-repository's private security-advisory feature has been enabled and verified.
+public issue. Report vulnerabilities privately through
+**https://github.com/rohitmulani63-ops/patchwitness/security/advisories/new**.
+Private vulnerability reporting was enabled and verified before the first code
+push.
 
 Include the affected version or commit, reproduction steps using synthetic/public data only, expected behavior, and observed impact.
 
 ## Pre-release security checklist
 
-- [ ] URL-parser tests reject host, scheme, credential, port, query, fragment, encoded-path, sub-page, and cross-repository abuse cases.
-- [ ] Upstream requests are server-constructed and bounded.
-- [ ] No runtime OpenAI call or exposed OpenAI secret exists.
-- [ ] No credential appears in the bundle, repository, logs, fixture, screenshot, or video.
-- [ ] No repository content reaches `dangerouslySetInnerHTML`, command execution, arbitrary fetch, or navigation logic.
-- [ ] Sample data is synthetic and labeled as such.
-- [ ] Live mode is read-only and public-GitHub-only.
-- [ ] Production dependency and build checks pass.
+- [x] URL-parser tests reject host, scheme, credential, port, query, fragment, encoded-path, sub-page, and cross-repository abuse cases.
+- [x] Upstream requests are server-constructed and bounded.
+- [x] No runtime OpenAI call or exposed OpenAI secret exists.
+- [x] No credential appears in the bundle, repository, logs, fixture, screenshot, or video.
+- [x] No repository content reaches `dangerouslySetInnerHTML`, command execution, arbitrary fetch, or navigation logic.
+- [x] Sample data is synthetic and labeled as such.
+- [x] Live mode is read-only and public-GitHub-only.
+- [x] Production dependency and build checks pass.
 - [ ] The final deployed commit still has no runtime OpenAI call or embedded secret.
-- [ ] Deployed limits and timeout values are verified, and
-  **[SECURITY_CONTACT_METHOD]** plus **[PUBLIC_REPOSITORY_URL]** are replaced with
-  truthful final values before publication.
+- [ ] Deployed limits and timeout values are verified.
+- [x] The repository and private-reporting route above are verified public values.

@@ -18,7 +18,7 @@ The following repository-specific work was created during the event period:
 - TypeScript types, URL validation, public-data route, criterion extraction, evidence classification, and maintainer brief logic;
 - React/Vite interface and synthetic sample mode;
 - unit tests, evaluation cases, security analysis, README, demo script, and Devpost draft; and
-- planned deployment and submission assets; their final links remain pending.
+- deployment and submission assets produced during the same Build Week effort.
 
 The supplied research decision PDF is planning material produced for this Build Week effort. It informed the scope and judge strategy; it is not a pre-existing product or codebase.
 
@@ -32,22 +32,22 @@ An early visual concept and initial shield mark were generated with OpenAI
 ImageGen from project-specific prompts during Build Week, then retired before
 release. The final PatchWitness mark is a hand-authored SVG, and the public
 screenshot is captured from the implemented application. Final disclosure
-wording still requires entrant approval.
+wording was reviewed and approved by the entrant before publication.
 
 ## AI-assisted development disclosure
 
-Codex with GPT-5.6 was the primary build environment for research, architecture, implementation, testing, adversarial review, and documentation. The current product boundary, evidence taxonomy, security model, non-goals, visual direction, and sample story are candidate decisions. The entrant must personally review and confirm them, plus the final name, wording, links, video, and submission action, before publication.
+Codex with GPT-5.6 was the primary build environment for research, architecture, implementation, testing, adversarial review, and documentation. Rohit Mulani made and approved the final product-boundary, evidence-taxonomy, security, non-goal, visual, sample-story, naming, wording, video, and publication decisions.
 
 The shipped project requires no runtime OpenAI API call and no OpenAI API key. This disclosure describes build provenance, not a hidden runtime dependency.
 
-## Evidence to attach before submission
+## Build Week evidence
 
-- Public repository and dated commit history: **[PUBLIC_REPOSITORY_URL]**
-- First project commit: **[FIRST_BUILD_WEEK_COMMIT_URL]**
-- Final submitted commit: **[FINAL_SUBMITTED_COMMIT_URL]**
+- Public repository and dated commit history: **https://github.com/rohitmulani63-ops/patchwitness**
+- First project commit: **https://github.com/rohitmulani63-ops/patchwitness/commit/48c2c2736179c170206abac916babb256e3b55e2**
+- Final submitted release: **https://github.com/rohitmulani63-ops/patchwitness/tree/submission-final**
 - Primary Codex `/feedback` Session ID from the task that materially built and
   validated this project: **019f48e3-4c6b-7e42-844c-c33939f06817**
-- Video-to-final-commit match confirmation: **[VIDEO_COMMIT_MATCH_PROOF]**
-- Final human confirmation: **[SIR_FINAL_WORDING_TO_REVIEW_AND_APPROVE]**
+- Video-to-final-commit match confirmation: **The approved video captures application code at commit `04012a8606768651cdcbd3ab286bd6e589b0ed55`; subsequent release commits change only verified links and disclosure metadata.**
+- Final human confirmation: **Rohit Mulani explicitly approved the PatchWitness product, name, video, Developer Tools track, human-written submission direction, disclosures, and publication on July 22, 2026 at 02:39 GST.**
 
 If any fact in this file changes before submission, update this disclosure before publishing the repository or submitting to Devpost.
