@@ -161,7 +161,7 @@ The MVP is a TypeScript application with a React/Vite interface and a small Node
 
 Sample mode uses the same analysis contract with bundled synthetic input, which keeps the primary judge path reproducible.
 
-See [`DESIGN_SPEC.md`](DESIGN_SPEC.md) for product invariants, data flow, and classification behavior.
+Product invariants, data flow, and classification behavior are enforced through the typed analysis contract and committed evaluation cases.
 
 ## Codex and GPT-5.6
 
