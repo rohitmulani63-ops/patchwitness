@@ -1,25 +1,27 @@
-# MaintainerShield
+# PatchWitness
 
 > An evidence map for the promises inside a GitHub issue and the visible support inside a same-repository pull request.
 
-MaintainerShield is a read-only developer tool for maintainers reviewing public GitHub pull requests. Give it one issue URL and one pull-request URL from the same public repository. It turns the issue into reviewable criteria, connects each criterion to visible pull-request evidence, and produces an evidence matrix plus a short maintainer brief.
+PatchWitness is a read-only developer tool for maintainers reviewing public GitHub pull requests. Give it one issue URL and one pull-request URL from the same public repository. It turns the issue into reviewable criteria, connects each criterion to visible pull-request evidence, and produces an evidence matrix plus a short maintainer brief.
 
 This is one OpenAI Build Week entry in the **Developer Tools** track.
 
-![MaintainerShield evidence map with a contradicted regression-test criterion selected](docs/screenshots/maintainershield-evidence-map.png)
+![PatchWitness evidence map with a contradicted regression-test criterion selected](docs/screenshots/patchwitness-evidence-map.png)
 
 The screenshot above comes from the final local release candidate and uses the
-fully synthetic bundled sample. Criterion 4 is selected so reviewers can inspect
-the failing-test conflict, contextual evidence labels, and neutral maintainer-review
-guidance. The brand mark and the earlier concept in
-`docs/design/maintainershield-concept.png` were generated with OpenAI ImageGen
-from project-specific prompts during Build Week.
+fully synthetic bundled sample. It shows every evidence state with the
+failing-test criterion selected; opening the sample reveals the cited artifact,
+context labels, and neutral maintainer-review guidance. An early visual concept
+and initial shield mark were generated with
+OpenAI ImageGen during Build Week, then retired before release. The final
+PatchWitness mark is a hand-authored SVG, and the screenshot is captured from
+the implemented application.
 
 ## Why it exists
 
-A pull request from the same repository, a persuasive description, and green checks do not by themselves establish that an issue is solved. MaintainerShield analyzes the user-supplied pair without claiming that GitHub links the issue and pull request. Reviewers still have to reconstruct the relationship between requested behavior, changed files, tests, checks, and documentation.
+A pull request from the same repository, a persuasive description, and green checks do not by themselves establish that an issue is solved. PatchWitness analyzes the user-supplied pair without claiming that GitHub links the issue and pull request. Reviewers still have to reconstruct the relationship between requested behavior, changed files, tests, checks, and documentation.
 
-MaintainerShield makes that relationship explicit:
+PatchWitness makes that relationship explicit:
 
 ```text
 public issue + public pull request
@@ -38,7 +40,7 @@ It is not another general-purpose code reviewer. It answers a narrower question:
 
 ## Evidence taxonomy
 
-MaintainerShield uses four deliberately conservative labels:
+PatchWitness uses four deliberately conservative labels:
 
 | Status | Meaning |
 | --- | --- |
@@ -47,7 +49,7 @@ MaintainerShield uses four deliberately conservative labels:
 | **Unverified** | The available artifacts neither verify nor contradict the criterion. A PR-body claim remains non-verifying context. |
 | **Contradicted** | Visible evidence conflicts with the criterion, such as a relevant failed check or failing test signal. |
 
-These labels are review aids, not merge decisions. MaintainerShield preserves uncertainty and points a human to the evidence that deserves attention.
+These labels are review aids, not merge decisions. PatchWitness preserves uncertainty and points a human to the evidence that deserves attention.
 
 ## What the MVP does
 
@@ -59,8 +61,12 @@ These labels are review aids, not merge decisions. MaintainerShield preserves un
 - Includes a bundled synthetic sample that works without GitHub availability, credentials, or rate-limit capacity.
 
 The bundled sample is intentionally curated to demonstrate all four states.
-Live changed-file, test-file, and documentation matches are lexical inspection
-candidates only and cannot produce Supported by themselves.
+In this release, live changed-file, test-file, documentation, and positive-check
+matches are lexical inspection context only. Live analysis therefore returns
+**Unverified**, or **Contradicted** when a specifically matched failed check
+conflicts with a criterion. **Supported** and **Partial** are demonstrated by
+the bundled structured evidence contract; they are never inferred from live
+keyword overlap.
 
 ## Intended judge path after deployment
 
@@ -87,7 +93,7 @@ The sample is fully synthetic and bundled with the application. Its identities a
 
 ```bash
 git clone [PUBLIC_REPOSITORY_URL]
-cd maintainershield
+cd patchwitness
 npm ci
 npm run dev
 ```
@@ -170,7 +176,7 @@ Product invariants, data flow, and classification behavior are enforced through 
 
 ## Codex and GPT-5.6
 
-MaintainerShield was built in Codex with GPT-5.6 as the primary development environment. GPT-5.6 was used meaningfully through Codex to:
+PatchWitness was built in Codex with GPT-5.6 as the primary development environment. GPT-5.6 was used meaningfully through Codex to:
 
 - reason from the maintainer problem to the evidence-first product boundary;
 - design the typed issue/PR evidence contract and four-state taxonomy;
@@ -180,11 +186,9 @@ MaintainerShield was built in Codex with GPT-5.6 as the primary development envi
 
 The shipped application intentionally requires **no runtime OpenAI API call and no OpenAI API key**. Build Week requires meaningful use of Codex and GPT-5.6 in building the project; it does not require contestants to purchase API credits or add an OpenAI API dependency to the runtime. Keeping the judge path deterministic makes every label inspectable and the sample reproducible.
 
-The primary Codex build-session identifier is still unresolved:
-**[FEEDBACK_SESSION_ID]**. Before submission, the entrant must run `/feedback`
-from the primary task that materially built and validated MaintainerShield, then
-copy that exact session identifier. A research-only or unrelated task is not a
-substitute.
+The primary Codex build-session identifier from the task that materially built
+and validated PatchWitness is **019f48e3-4c6b-7e42-844c-c33939f06817**. A
+research-only or unrelated task is not a substitute.
 
 ## Human-decision gate
 
@@ -216,14 +220,14 @@ Final entrant wording is intentionally not generated as a finished claim: **[SIR
 
 ## Submission links
 
-Every value below is intentionally unresolved until it is created and verified;
-none is evidence of a completed deployment, upload, or submission.
+The external links below remain intentionally unresolved until they are created
+and verified; none is evidence of a completed deployment, upload, or submission.
 
 - Live app: **[DEPLOYED_APP_URL]**
 - Public repository: **[PUBLIC_REPOSITORY_URL]**
 - YouTube demo, with voiceover and under three minutes: **[YOUTUBE_VIDEO_URL]**
-- Primary Codex `/feedback` session ID: **[FEEDBACK_SESSION_ID]**
+- Primary Codex `/feedback` session ID: **019f48e3-4c6b-7e42-844c-c33939f06817**
 
 ## License
 
-MaintainerShield is released under the [MIT License](LICENSE).
+PatchWitness is released under the [MIT License](LICENSE).

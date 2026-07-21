@@ -51,6 +51,7 @@ export function AnalysisForm({
             onChange={(event) => onIssueUrlChange(event.target.value)}
             placeholder="https://github.com/owner/repo/issues/184"
             autoComplete="off"
+            disabled={loading}
           />
         </label>
 
@@ -62,6 +63,7 @@ export function AnalysisForm({
             onChange={(event) => onPullRequestUrlChange(event.target.value)}
             placeholder="https://github.com/owner/repo/pull/201"
             autoComplete="off"
+            disabled={loading}
           />
         </label>
 

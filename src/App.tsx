@@ -13,14 +13,17 @@ import { analyzeIssueToPr } from './lib/analyzer';
 import type { AnalysisResult } from './types';
 
 type InfoPanelKind = 'examples' | 'method' | null;
+type AnalyzedSources = { issueUrl: string; pullRequestUrl: string };
 
-const sampleIssueUrl = SAMPLE_ANALYSIS_INPUT.issue.url ?? 'https://github.com/maintainershield/audit-kit/issues/184';
-const samplePullRequestUrl = SAMPLE_ANALYSIS_INPUT.pullRequest.url ?? 'https://github.com/maintainershield/audit-kit/pull/201';
+const sampleIssueUrl = SAMPLE_ANALYSIS_INPUT.issue.url ?? 'https://github.com/patchwitness/audit-kit/issues/184';
+const samplePullRequestUrl = SAMPLE_ANALYSIS_INPUT.pullRequest.url ?? 'https://github.com/patchwitness/audit-kit/pull/201';
+const sampleSources: AnalyzedSources = { issueUrl: sampleIssueUrl, pullRequestUrl: samplePullRequestUrl };
 
 export default function App() {
   const [issueUrl, setIssueUrl] = useState(sampleIssueUrl);
   const [pullRequestUrl, setPullRequestUrl] = useState(samplePullRequestUrl);
   const [result, setResult] = useState<AnalysisResult | null>(() => analyzeIssueToPr(SAMPLE_ANALYSIS_INPUT));
+  const [analyzedSources, setAnalyzedSources] = useState<AnalyzedSources>(sampleSources);
   const [selectedId, setSelectedId] = useState('');
   const [isSample, setIsSample] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -65,13 +68,17 @@ export default function App() {
     setIssueUrl(sampleIssueUrl);
     setPullRequestUrl(samplePullRequestUrl);
     await new Promise((resolve) => window.setTimeout(resolve, 650));
+    setAnalyzedSources(sampleSources);
     setResult(analyzeIssueToPr(SAMPLE_ANALYSIS_INPUT));
     setIsSample(true);
     setLoading(false);
   }
 
   async function analyzePublicUrls() {
-    if (!issueUrl.trim() || !pullRequestUrl.trim()) {
+    const submittedIssueUrl = issueUrl.trim();
+    const submittedPullRequestUrl = pullRequestUrl.trim();
+
+    if (!submittedIssueUrl || !submittedPullRequestUrl) {
       setError('Add one public GitHub issue URL and one pull request URL.');
       return;
     }
@@ -82,7 +89,7 @@ export default function App() {
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ issueUrl: issueUrl.trim(), pullRequestUrl: pullRequestUrl.trim() }),
+        body: JSON.stringify({ issueUrl: submittedIssueUrl, pullRequestUrl: submittedPullRequestUrl }),
       });
       const payload = await response.json() as AnalysisResult | { error?: string | { code?: string; message?: string; details?: unknown } };
       if (!response.ok || !('schemaVersion' in payload)) {
@@ -93,6 +100,7 @@ export default function App() {
           : undefined;
         throw new Error(apiError || 'GitHub analysis failed.');
       }
+      setAnalyzedSources({ issueUrl: submittedIssueUrl, pullRequestUrl: submittedPullRequestUrl });
       setResult(payload as AnalysisResult);
       setIsSample(false);
     } catch (caught) {
@@ -104,7 +112,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <AppHeader infoPanel={infoPanel} onInfoPanel={setInfoPanel} onNewAnalysis={startNewAnalysis} />
+      <AppHeader
+        infoPanel={infoPanel}
+        loading={loading}
+        onInfoPanel={setInfoPanel}
+        onNewAnalysis={startNewAnalysis}
+      />
       <WorkflowRail active={result ? 'Evidence' : 'Issue'} />
 
       {!result ? (
@@ -122,8 +135,8 @@ export default function App() {
         <main className={`analysis-workspace${sourceCollapsed ? ' source-collapsed' : ''}`} id="analysis">
           <SourceRail
             result={result}
-            issueUrl={issueUrl}
-            pullRequestUrl={pullRequestUrl}
+            issueUrl={analyzedSources.issueUrl}
+            pullRequestUrl={analyzedSources.pullRequestUrl}
             isSample={isSample}
             collapsed={sourceCollapsed}
             onToggle={() => setSourceCollapsed((value) => !value)}

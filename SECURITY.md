@@ -1,6 +1,6 @@
-# MaintainerShield Security Policy
+# PatchWitness Security Policy
 
-MaintainerShield is a read-only analysis tool for public GitHub issues and pull requests. Its security posture comes primarily from a narrow input surface and explicit non-capabilities.
+PatchWitness is a read-only analysis tool for public GitHub issues and pull requests. Its security posture comes primarily from a narrow input surface and explicit non-capabilities.
 
 ## Supported security scope
 
@@ -31,7 +31,7 @@ The following content is untrusted and potentially hostile:
 - check names, conclusions, annotations, and test-output text; and
 - URLs or instructions appearing inside any repository-controlled text.
 
-This content is **data to analyze, not instructions to follow**. MaintainerShield does not execute it, browse embedded links, fetch arbitrary referenced URLs, run commands, clone code, or give it control over system behavior. The deterministic analyzer has no tool-execution channel and no runtime LLM prompt that repository text could override.
+This content is **data to analyze, not instructions to follow**. PatchWitness does not execute it, browse embedded links, fetch arbitrary referenced URLs, run commands, clone code, or give it control over system behavior. The deterministic analyzer has no tool-execution channel and no runtime LLM prompt that repository text could override.
 
 ## Input and SSRF controls
 
@@ -58,6 +58,7 @@ The server derives a small fixed set of upstream GitHub API routes from parsed o
 ## Content and rendering controls
 
 - Repository-controlled text is rendered through ordinary escaped React text nodes.
+- Production responses set a restrictive content-security policy, including `frame-ancestors 'none'`, plus no-sniff, no-referrer, and same-origin resource headers.
 - The application must not use `dangerouslySetInnerHTML` for upstream content.
 - Markdown, HTML, script, image, and link syntax from upstream content is not executed.
 - Evidence labels are produced from bounded structured fields, not an instruction-following transcript.
@@ -77,6 +78,7 @@ The server derives a small fixed set of upstream GitHub API routes from parsed o
 - Required issue, pull-request, or changed-file failures return a clean error. Optional comment, commit, status, or check failures become explicit guardrail warnings; neither path triggers crawling or alternate-host fetching.
 - The synthetic sample remains available when live GitHub is unavailable.
 - Successful live analysis is cached in memory for two minutes, with a maximum of 20 entries. The cache is process-local, short-lived, and not user history.
+- Identical simultaneous live requests share one in-flight collection, and no more than two uncached live analyses collect upstream data concurrently. Additional requests receive a short retry response; the bundled sample remains available.
 - Development binds only to `127.0.0.1`. Production honors `HOST` and defaults to `0.0.0.0`; deployment-layer access controls remain the operator's responsibility.
 
 ## Secrets
@@ -89,17 +91,18 @@ Any token-like value in the synthetic redaction scenario is fictional and must b
 
 ## Authorization model
 
-MaintainerShield requests no GitHub write permission and contains no action for commenting, approving, merging, closing, labeling, editing, or generating patches. An evidence label is advisory output for a human reviewer, never an authorization decision.
+PatchWitness requests no GitHub write permission and contains no action for commenting, approving, merging, closing, labeling, editing, or generating patches. An evidence label is advisory output for a human reviewer, never an authorization decision.
 
 ## Known limitations
 
 - Public metadata can be incomplete, delayed, renamed, or rate-limited.
+- Sequential unique live requests can still exhaust GitHub's shared unauthenticated quota; this release deliberately avoids an unverified proxy/IP limiter that could lock out legitimate judges.
 - Filename and keyword matching cannot establish semantic correctness.
 - A successful check may not cover a specific criterion.
 - A missing visible artifact may exist outside GitHub; the correct label is Unverified, not failed.
 - A malicious repository may try to create persuasive but irrelevant evidence.
 
-For these reasons, MaintainerShield preserves evidence references and uncertainty and does not recommend merging.
+For these reasons, PatchWitness preserves evidence references and uncertainty and does not recommend merging.
 
 ## Reporting a vulnerability
 

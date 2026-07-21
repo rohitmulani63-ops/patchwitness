@@ -6,7 +6,7 @@
   text-rendering: optimizeLegibility;
   --ink: #101318;
   --muted: #5f6875;
-  --quiet: #8992a0;
+  --quiet: #6b7480;
   --line: #d9dfe8;
   --line-strong: #c8d0dc;
   --surface: #ffffff;
@@ -16,7 +16,7 @@
   --blue-soft: #edf4ff;
   --green: #087d31;
   --green-soft: #eaf8ef;
-  --amber: #c45b00;
+  --amber: #b65300;
   --amber-soft: #fff6e8;
   --red: #cb1515;
   --red-soft: #fff0f0;
@@ -56,7 +56,7 @@ a:focus-visible,
 input:focus-visible,
 tr[tabindex]:focus-visible,
 summary:focus-visible {
-  outline: 3px solid rgba(7, 89, 219, 0.28);
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -100,14 +100,10 @@ summary:focus-visible {
 }
 
 .brand-mark-frame img {
-  position: absolute;
-  width: 56px;
-  height: 56px;
-  max-width: none;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -50%) scale(1.35);
-  object-fit: cover;
+  display: block;
+  width: 30px;
+  height: 34px;
+  object-fit: contain;
 }
 
 .top-nav {
@@ -169,6 +165,11 @@ summary:focus-visible {
 .primary-submit:hover,
 .copy-brief:hover {
   background: var(--blue-dark);
+}
+
+.new-analysis-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
 }
 
 kbd {
@@ -285,6 +286,7 @@ kbd {
   font-weight: 735;
   line-height: 1.45;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
 }
 
 .source-link,
@@ -499,6 +501,7 @@ kbd {
   line-height: 1.35;
   text-align: left;
   vertical-align: middle;
+  overflow-wrap: anywhere;
 }
 
 .criteria-section th {
@@ -667,6 +670,7 @@ kbd {
   color: #343b46;
   font-size: 12.5px;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .evidence-entry.contextual-evidence {
@@ -700,10 +704,12 @@ kbd {
 
 .evidence-entry code {
   display: inline-block;
+  max-width: 100%;
   margin-top: 8px;
   color: var(--blue-dark);
   font-family: var(--mono);
   font-size: 11.5px;
+  overflow-wrap: anywhere;
 }
 
 .evidence-entry pre {
@@ -749,6 +755,7 @@ kbd {
   color: #4d5662;
   font-size: 12.5px;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .maintainer-brief {
@@ -911,6 +918,11 @@ kbd {
 
 .intake-form input::placeholder { color: #969eaa; }
 .intake-form input:focus { border-color: var(--blue); }
+.intake-form input:disabled {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  cursor: wait;
+}
 
 .form-error {
   margin: 15px 0 0;

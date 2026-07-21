@@ -1,4 +1,4 @@
-name: Verify MaintainerShield
+name: Verify PatchWitness
 
 on:
   push:

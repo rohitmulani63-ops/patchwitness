@@ -1,19 +1,19 @@
 # Pre-existing Work Disclosure
 
-MaintainerShield is a new OpenAI Build Week project created for the 2026 event.
+PatchWitness is a new OpenAI Build Week project created for the 2026 event.
 
 ## Before the eligible build period
 
-No MaintainerShield application source code, analyzer, dataset, deployment, repository history, product brand, or prior commercial product is being carried into this submission.
+No PatchWitness application source code, analyzer, dataset, deployment, repository history, product brand, or prior commercial product is being carried into this submission.
 
-The entrant's general experience with software, GitHub, textiles, and AI tools is background knowledge, not pre-existing MaintainerShield work.
+The entrant's general experience with software, GitHub, textiles, and AI tools is background knowledge, not pre-existing PatchWitness work.
 
 ## Created during Build Week
 
 The following repository-specific work was created during the event period:
 
 - product research and the decision to build an issue-to-PR evidence mapper;
-- the MaintainerShield working name, product thesis, visual direction, and
+- the PatchWitness working name, product thesis, visual direction, and
   OpenAI ImageGen-generated concept and brand assets;
 - TypeScript types, URL validation, public-data route, criterion extraction, evidence classification, and maintainer brief logic;
 - React/Vite interface and synthetic sample mode;
@@ -24,15 +24,15 @@ The supplied research decision PDF is planning material produced for this Build 
 
 ## Third-party software
 
-The repository uses ordinary open-source dependencies declared in `package.json`, including React, Vite, TypeScript, Zod, Lucide React, Vitest, and test utilities. These dependencies are not claimed as entrant-created work and remain subject to their respective licenses.
+The repository uses ordinary open-source dependencies declared in `package.json`, including React, Vite, TypeScript, Lucide React, Vitest, and test utilities. These dependencies are not claimed as entrant-created work and remain subject to their respective licenses.
 
 GitHub is an external platform and source of public metadata. All bundled issue, pull-request, file, check, and test-output sample data is synthetic.
 
-`docs/design/maintainershield-concept.png` and
-`src/assets/brand-mark.png` were generated with OpenAI ImageGen from
-project-specific prompts during Build Week. The concept image is design
-direction, not a screenshot of the implemented interface. Their inclusion and
-final disclosure wording still require entrant approval.
+An early visual concept and initial shield mark were generated with OpenAI
+ImageGen from project-specific prompts during Build Week, then retired before
+release. The final PatchWitness mark is a hand-authored SVG, and the public
+screenshot is captured from the implemented application. Final disclosure
+wording still requires entrant approval.
 
 ## AI-assisted development disclosure
 
@@ -46,7 +46,7 @@ The shipped project requires no runtime OpenAI API call and no OpenAI API key. T
 - First project commit: **[FIRST_BUILD_WEEK_COMMIT_URL]**
 - Final submitted commit: **[FINAL_SUBMITTED_COMMIT_URL]**
 - Primary Codex `/feedback` Session ID from the task that materially built and
-  validated this project: **[FEEDBACK_SESSION_ID]**
+  validated this project: **019f48e3-4c6b-7e42-844c-c33939f06817**
 - Video-to-final-commit match confirmation: **[VIDEO_COMMIT_MATCH_PROOF]**
 - Final human confirmation: **[SIR_FINAL_WORDING_TO_REVIEW_AND_APPROVE]**
 

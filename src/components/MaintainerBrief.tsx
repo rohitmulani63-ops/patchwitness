@@ -5,7 +5,7 @@ import type { AnalysisResult } from '../types';
 function briefAsText(result: AnalysisResult) {
   const { brief, assessments, topFiles } = result;
   return [
-    `MaintainerShield review — ${result.subject.repository}#${result.subject.pullRequestNumber}`,
+    `PatchWitness review — ${result.subject.repository}#${result.subject.pullRequestNumber}`,
     '',
     brief.headline,
     brief.summary,

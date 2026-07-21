@@ -49,7 +49,7 @@ function scenarioInput({
   changedFiles = [],
   checks = [],
 }: ScenarioInputOptions): AnalysisInput {
-  const repository = `maintainershield/eval-scenario-${index}`;
+  const repository = `patchwitness/eval-scenario-${index}`;
   const issueNumber = 100 + index;
   const pullRequestNumber = 200 + index;
 

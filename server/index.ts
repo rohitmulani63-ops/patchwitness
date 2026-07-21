@@ -15,12 +15,14 @@ import type { AnalysisInput, AnalysisResult } from '../src/types.js';
 
 export const MAX_REQUEST_BYTES = 16 * 1024;
 export const UPSTREAM_TIMEOUT_MS = 15_000;
+export const MAX_CONCURRENT_LIVE_ANALYSES = 2;
+export const LIVE_ANALYSIS_RETRY_AFTER_SECONDS = 5;
 
 const MAX_GITHUB_RESPONSE_BYTES = 2 * 1024 * 1024;
 const MAX_CRITERIA = 12;
 const MAX_EVIDENCE_DETAIL = 3_000;
 const CACHE_TTL_MS = 2 * 60 * 1000;
-const USER_AGENT = 'MaintainerShield/0.1 (public GitHub evidence analyzer)';
+const USER_AGENT = 'PatchWitness/0.1 (public GitHub evidence analyzer)';
 const API_VERSION = '2022-11-28';
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST_ROOT = resolve(PROJECT_ROOT, 'dist');
@@ -119,10 +121,67 @@ class HttpError extends Error {
   }
 }
 
-function setCommonHeaders(response: ServerResponse): void {
+export class LiveAnalysisCoordinator<T> {
+  private active = 0;
+  private readonly inFlight = new Map<string, Promise<T>>();
+
+  constructor(private readonly maxConcurrent: number) {
+    if (!Number.isInteger(maxConcurrent) || maxConcurrent < 1) {
+      throw new Error('maxConcurrent must be a positive integer.');
+    }
+  }
+
+  run(key: string, operation: () => Promise<T>): Promise<T> {
+    const existing = this.inFlight.get(key);
+    if (existing) return existing;
+
+    if (this.active >= this.maxConcurrent) {
+      return Promise.reject(
+        new HttpError(
+          503,
+          'LIVE_ANALYSIS_BUSY',
+          'Two live analyses are already collecting GitHub evidence. Retry shortly or use the bundled sample.',
+          { retryAfterSeconds: LIVE_ANALYSIS_RETRY_AFTER_SECONDS },
+        ),
+      );
+    }
+
+    this.active += 1;
+    let tracked: Promise<T>;
+    tracked = Promise.resolve()
+      .then(operation)
+      .finally(() => {
+        this.active -= 1;
+        if (this.inFlight.get(key) === tracked) this.inFlight.delete(key);
+      });
+    this.inFlight.set(key, tracked);
+    return tracked;
+  }
+}
+
+const liveAnalysisCoordinator = new LiveAnalysisCoordinator<AnalysisResult>(
+  MAX_CONCURRENT_LIVE_ANALYSES,
+);
+
+function setCommonHeaders(response: ServerResponse, production: boolean): void {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
   response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  response.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "base-uri 'none'",
+      `connect-src 'self'${production ? '' : ' ws: wss:'}`,
+      "font-src 'self'",
+      "form-action 'none'",
+      "frame-ancestors 'none'",
+      "img-src 'self' data:",
+      "object-src 'none'",
+      "script-src 'self'",
+      `style-src 'self'${production ? '' : " 'unsafe-inline'"}`,
+    ].join('; '),
+  );
 }
 
 function sendJson(response: ServerResponse, status: number, value: unknown): void {
@@ -146,6 +205,14 @@ function sendError(response: ServerResponse, error: unknown): void {
   }
 
   if (error instanceof HttpError) {
+    const retryAfterSeconds = error.details?.retryAfterSeconds;
+    if (
+      (error.status === 429 || error.status === 503) &&
+      typeof retryAfterSeconds === 'number' &&
+      Number.isFinite(retryAfterSeconds)
+    ) {
+      response.setHeader('Retry-After', String(Math.max(1, Math.ceil(retryAfterSeconds))));
+    }
     sendJson(response, error.status, {
       error: {
         code: error.code,
@@ -156,7 +223,7 @@ function sendError(response: ServerResponse, error: unknown): void {
     return;
   }
 
-  console.error('[MaintainerShield] Unexpected request failure:', error);
+  console.error('[PatchWitness] Unexpected request failure:', error);
   sendJson(response, 500, {
     error: {
       code: 'INTERNAL_ERROR',
@@ -231,6 +298,7 @@ function githubApiUrl(pair: GitHubIssuePullPair, suffix: string): URL {
 async function readBoundedResponse(response: Response): Promise<unknown> {
   const declaredLength = Number(response.headers.get('content-length'));
   if (Number.isFinite(declaredLength) && declaredLength > MAX_GITHUB_RESPONSE_BYTES) {
+    await response.body?.cancel();
     throw new HttpError(
       502,
       'GITHUB_RESPONSE_TOO_LARGE',
@@ -713,14 +781,16 @@ function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
-async function analyzePublicGitHubPair(pair: GitHubIssuePullPair): Promise<AnalysisResult> {
-  const cacheKey = `${pair.issue.owner.toLowerCase()}/${pair.issue.repo.toLowerCase()}#${
+function analysisCacheKey(pair: GitHubIssuePullPair): string {
+  return `${pair.issue.owner.toLowerCase()}/${pair.issue.repo.toLowerCase()}#${
     pair.issue.number
   }:${pair.pullRequest.number}`;
-  const cached = resultCache.get(cacheKey);
-  if (cached && cached.expiresAt > Date.now()) return cached.result;
-  if (cached) resultCache.delete(cacheKey);
+}
 
+async function collectPublicGitHubPair(
+  pair: GitHubIssuePullPair,
+  cacheKey: string,
+): Promise<AnalysisResult> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   const signal = controller.signal;
@@ -844,7 +914,7 @@ async function analyzePublicGitHubPair(pair: GitHubIssuePullPair): Promise<Analy
         ...analyzed.guardrails,
         'Source provenance: live public data fetched only from fixed api.github.com REST endpoints.',
         'No repository content was cloned or executed; patches and metadata were analyzed as untrusted text.',
-        'Live changed-file links are conservative lexical candidates only; they do not verify an acceptance criterion.',
+        'Live positive lexical matches are inspection context only; this release returns Unverified unless a specifically linked failed check establishes Contradicted.',
         'A failed CI signal contradicts a criterion only when its name or output has a specific lexical link to that criterion.',
         'GitHub access was unauthenticated and required no API token.',
         ...warnings,
@@ -859,7 +929,19 @@ async function analyzePublicGitHubPair(pair: GitHubIssuePullPair): Promise<Analy
     return result;
   } finally {
     clearTimeout(timeout);
+    controller.abort();
   }
+}
+
+async function analyzePublicGitHubPair(pair: GitHubIssuePullPair): Promise<AnalysisResult> {
+  const cacheKey = analysisCacheKey(pair);
+  const cached = resultCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.result;
+  if (cached) resultCache.delete(cacheKey);
+
+  return liveAnalysisCoordinator.run(cacheKey, () =>
+    collectPublicGitHubPair(pair, cacheKey),
+  );
 }
 
 async function handleAnalyze(request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -965,7 +1047,7 @@ export async function startServer(): Promise<void> {
       );
 
   const server = createServer((request, response) => {
-    setCommonHeaders(response);
+    setCommonHeaders(response, production);
     let requestUrl: URL;
     try {
       requestUrl = new URL(request.url ?? '/', 'http://127.0.0.1');
@@ -1018,13 +1100,13 @@ export async function startServer(): Promise<void> {
     });
   });
   const displayHost = host.includes(':') && !host.startsWith('[') ? `[${host}]` : host;
-  console.log(`MaintainerShield listening on http://${displayHost}:${port}`);
+  console.log(`PatchWitness listening on http://${displayHost}:${port}`);
 }
 
 const entryFile = process.argv[1] ? resolve(process.argv[1]) : '';
 if (entryFile === fileURLToPath(import.meta.url)) {
   startServer().catch((error) => {
-    console.error('[MaintainerShield] Failed to start:', error);
+    console.error('[PatchWitness] Failed to start:', error);
     process.exitCode = 1;
   });
 }

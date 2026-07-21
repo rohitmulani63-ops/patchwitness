@@ -1,12 +1,17 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import App from "./App";
+import { SAMPLE_ANALYSIS_INPUT } from "./data/sample";
+import { analyzeIssueToPr } from "./lib/analyzer";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
-describe("MaintainerShield app", () => {
+describe("PatchWitness app", () => {
   it("opens on the zero-setup sample magic moment with exact status counts", async () => {
     render(<App />);
 
@@ -136,12 +141,52 @@ describe("MaintainerShield app", () => {
     ).toBeInTheDocument();
   });
 
+  it("freezes the submitted source URLs while a live analysis is in flight", async () => {
+    const user = userEvent.setup();
+    const issueUrl = "https://github.com/example/project/issues/41";
+    const pullRequestUrl = "https://github.com/example/project/pull/52";
+    const payload = analyzeIssueToPr(SAMPLE_ANALYSIS_INPUT);
+    let resolveFetch!: (response: Response) => void;
+    const fetchMock = vi.fn(() => new Promise<Response>((resolve) => {
+      resolveFetch = resolve;
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: /New analysis/i }));
+
+    const issueInput = screen.getByLabelText("GitHub issue URL");
+    const pullRequestInput = screen.getByLabelText("GitHub pull request URL");
+    fireEvent.change(issueInput, { target: { value: `  ${issueUrl}  ` } });
+    fireEvent.change(pullRequestInput, { target: { value: `  ${pullRequestUrl}  ` } });
+    await user.click(screen.getByRole("button", { name: /Analyze evidence/i }));
+
+    expect(issueInput).toBeDisabled();
+    expect(pullRequestInput).toBeDisabled();
+    expect(screen.getByRole("button", { name: /New analysis/i })).toBeDisabled();
+    expect(fetchMock).toHaveBeenCalledWith("/api/analyze", expect.objectContaining({
+      body: JSON.stringify({ issueUrl, pullRequestUrl }),
+    }));
+
+    resolveFetch({
+      ok: true,
+      json: async () => payload,
+    } as Response);
+
+    const sourceLinks = await screen.findAllByRole("link", { name: /View on GitHub/i });
+    expect(sourceLinks).toHaveLength(2);
+    expect(sourceLinks[0]).toHaveAttribute("href", issueUrl);
+    expect(sourceLinks[1]).toHaveAttribute("href", pullRequestUrl);
+  });
+
   it("opens, switches, and dismisses the information panels", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Examples" }));
+    const examplesButton = screen.getByRole("button", { name: "Examples" });
+    await user.click(examplesButton);
     let dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus();
     expect(
       within(dialog).getByRole("heading", {
         name: "Four honest evidence states",
@@ -168,9 +213,15 @@ describe("MaintainerShield app", () => {
         "Green CI and author claims are non-verifying criterion context.",
       ),
     ).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(
+        "Live positive keyword matches stay context-only; only a specifically linked failed check can contradict.",
+      ),
+    ).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(examplesButton).toHaveFocus();
 
     await user.click(screen.getByRole("button", { name: "Examples" }));
     await user.click(screen.getByRole("button", { name: "Close" }));

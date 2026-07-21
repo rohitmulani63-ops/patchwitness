@@ -1,8 +1,8 @@
-# MaintainerShield Evaluation Plan
+# PatchWitness Evaluation Plan
 
 ## Purpose
 
-The evaluation tests the product's central claim: MaintainerShield should create a useful issue-to-PR evidence map **without promoting weak or missing signals into verified support**.
+The evaluation tests the product's central claim: PatchWitness should create a useful issue-to-PR evidence map **without promoting weak or missing signals into verified support**.
 
 This is not a benchmark of semantic code correctness and not a prediction of whether a pull request should merge. It is a traceability evaluation over the artifacts the application is designed to inspect.
 
@@ -180,7 +180,10 @@ Final evidence:
 
 - Filename, check-name, and keyword evidence cannot establish semantic correctness.
 - The eight-scenario runner evaluates curated structured inputs, not live collector precision or recall.
-- The four-state synthetic sample is intentionally curated; live positive lexical matches remain contextual and cannot become Supported on their own.
+- The four-state synthetic sample is intentionally curated. In this release,
+  live positive lexical matches never become Supported or Partial; live output
+  remains Unverified unless a specifically linked failed check establishes
+  Contradicted.
 - Public GitHub data may be incomplete or rate-limited.
 - Synthetic fixtures are reproducible but cannot represent every repository convention.
 - This evaluation measures evidence handling and conservative classification, not vulnerability detection or merge safety.

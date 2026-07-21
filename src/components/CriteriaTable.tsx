@@ -56,7 +56,10 @@ export function CriteriaTable({
                   className={selected ? 'selected' : ''}
                   onClick={() => onSelect(assessment.criterion.id)}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') onSelect(assessment.criterion.id);
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onSelect(assessment.criterion.id);
+                    }
                   }}
                   tabIndex={0}
                   aria-selected={selected}

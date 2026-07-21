@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img" aria-labelledby="title">
+  <title id="title">PatchWitness shield mark</title>
+  <path
+    d="M32 3.5c8.6 6.7 18.1 10.1 27.5 10.5v21.8c0 14.3-8.6 24.4-27.5 32.7C13.1 60.2 4.5 50.1 4.5 35.8V14C13.9 13.6 23.4 10.2 32 3.5Z"
+    fill="none"
+    stroke="#0759DB"
+    stroke-linejoin="round"
+    stroke-width="5"
+  />
+  <path
+    d="M22.5 52V20h12.2c8 0 13 4.3 13 11.2 0 7-5 11.3-13 11.3h-5.3V52h-6.9Zm6.9-15.8h5c4.1 0 6.3-1.7 6.3-5s-2.2-5-6.3-5h-5v10Z"
+    fill="#0759DB"
+  />
+</svg>
